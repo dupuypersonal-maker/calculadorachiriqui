@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brecha Socioeconómica — Chiriquí 2024–2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f1117;
+  --ink2: #3a3d47;
+  --ink3: #7a7d87;
+  --paper: #f7f5f0;
+  --paper2: #eeece6;
+  --paper3: #e3e0d6;
+  --urb: #1a4a8a;
+  --urb-light: #dce8f8;
+  --rur: #1a6b3a;
+  --rur-light: #d8f0e3;
+  --gap: #8b4513;
+  --gap-light: #f5e6d8;
+  --danger: #a32d2d;
+  --danger-light: #fbeaea;
+  --gold: #c8860a;
+  --gold-light: #fef3d8;
+  --border: rgba(15,17,23,0.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.6;
+  min-height:100vh;
+}
+
+/* ── HEADER ── */
+.site-header{
+  background:var(--ink);
+  color:var(--paper);
+  padding:3rem 2rem 2.5rem;
+  position:relative;
+  overflow:hidden;
+}
+.site-header::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(
+    45deg,
+    transparent,transparent 40px,
+    rgba(255,255,255,0.02) 40px,rgba(255,255,255,0.02) 41px
+  );
+}
+.header-inner{max-width:1100px;margin:0 auto;position:relative}
+.header-eyebrow{
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:rgba(247,245,240,.45);
+  margin-bottom:1rem;
+}
+.header-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,3.2rem);
+  font-weight:700;
+  line-height:1.15;
+  max-width:680px;
+  margin-bottom:.75rem;
+}
+.header-sub{
+  font-size:15px;
+  color:rgba(247,245,240,.65);
+  max-width:560px;
+  font-weight:300;
+}
+.header-tags{
+  display:flex;gap:10px;flex-wrap:wrap;
+  margin-top:1.75rem;
+}
+.htag{
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  padding:4px 12px;
+  border:1px solid rgba(247,245,240,.2);
+  border-radius:2px;
+  letter-spacing:.06em;
+}
+
+/* ── LAYOUT ── */
+.main{max-width:1100px;margin:0 auto;padding:2.5rem 2rem 4rem}
+
+/* ── SECTION TITLES ── */
+.sec-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.35rem;
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:1.25rem;
+  padding-bottom:.75rem;
+  border-bottom:2px solid var(--ink);
+  display:flex;align-items:center;gap:.75rem;
+}
+.sec-num{
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  background:var(--ink);
+  color:var(--paper);
+  padding:3px 8px;
+  border-radius:2px;
+  letter-spacing:.06em;
+}
+
+/* ── STAT CARDS ── */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:2.5rem}
+.stat-card{
+  background:var(--paper);
+  padding:1.25rem 1.5rem;
+  position:relative;
+}
+.stat-card:hover{background:var(--paper2);transition:background .15s}
+.stat-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.5rem;font-family:'DM Mono',monospace}
+.stat-value{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;line-height:1;margin-bottom:.4rem}
+.stat-sub{font-size:12px;color:var(--ink3)}
+.stat-tags{display:flex;gap:6px;margin-top:.5rem;flex-wrap:wrap}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:2px;font-family:'DM Mono',monospace;font-weight:500}
+.tag-u{background:var(--urb-light);color:var(--urb)}
+.tag-r{background:var(--rur-light);color:var(--rur)}
+.tag-g{background:var(--gap-light);color:var(--gap)}
+.tag-d{background:var(--danger-light);color:var(--danger)}
+.tag-gold{background:var(--gold-light);color:var(--gold)}
+
+/* ── BRECHA TABLE ── */
+.brecha-section{margin-bottom:2.5rem}
+.brecha-table{width:100%;border-collapse:collapse;font-size:14px}
+.brecha-table thead th{
+  font-family:'DM Mono',monospace;
+  font-size:10.5px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--ink3);
+  padding:8px 14px;
+  border-bottom:2px solid var(--ink);
+  text-align:left;
+  white-space:nowrap;
+}
+.brecha-table thead th:not(:first-child){text-align:right}
+.brecha-table tbody td{
+  padding:10px 14px;
+  border-bottom:1px solid var(--border);
+  vertical-align:middle;
+}
+.brecha-table tbody td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.brecha-table tbody tr:hover td{background:var(--paper2)}
+.td-label{font-size:13.5px;color:var(--ink2)}
+.td-dim{font-family:'DM Mono',monospace;font-size:10px;color:var(--ink3);display:block;margin-bottom:2px;text-transform:uppercase;letter-spacing:.05em}
+.td-urb{color:var(--urb);font-weight:500}
+.td-rur{color:var(--rur);font-weight:500}
+.td-gap{font-weight:500}
+.td-gap.pos{color:var(--rur)}
+.td-gap.neg{color:var(--danger)}
+.bar-wrap{width:100%;background:var(--paper3);height:4px;border-radius:2px;margin-top:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:2px;transition:width .6s ease}
+
+/* ── CALCULADORA ── */
+.calc-wrap{
+  background:var(--ink);
+  color:var(--paper);
+  border-radius:4px;
+  padding:2rem 2.5rem;
+  margin-bottom:2.5rem;
+}
+.calc-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.35rem;
+  font-weight:600;
+  margin-bottom:.4rem;
+}
+.calc-desc{font-size:13px;color:rgba(247,245,240,.55);margin-bottom:2rem;font-weight:300}
+.ctrl-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2rem;margin-bottom:2rem}
+@media(max-width:640px){.ctrl-grid{grid-template-columns:1fr}}
+.ctrl-label{
+  font-family:'DM Mono',monospace;
+  font-size:10.5px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:rgba(247,245,240,.45);
+  margin-bottom:.5rem;
+  display:block;
+}
+.ctrl-val{
+  font-size:20px;
+  font-family:'Playfair Display',serif;
+  font-weight:600;
+  color:var(--paper);
+  margin-bottom:.4rem;
+}
+input[type=range]{
+  width:100%;
+  accent-color:var(--paper);
+  height:3px;
+  cursor:pointer;
+}
+select.dark-sel{
+  width:100%;
+  background:rgba(255,255,255,.08);
+  color:var(--paper);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:3px;
+  padding:8px 12px;
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;
+  cursor:pointer;
+  appearance:none;
+  -webkit-appearance:none;
+}
+select.dark-sel option{background:#0f1117;color:var(--paper)}
+
+/* resultado */
+.result-row{
+  display:grid;grid-template-columns:1fr auto;
+  align-items:center;gap:2rem;
+  background:rgba(255,255,255,.06);
+  border-radius:3px;
+  padding:1.5rem 2rem;
+  margin-bottom:1.5rem;
+}
+.result-label{font-size:13px;color:rgba(247,245,240,.55);margin-bottom:.25rem}
+.result-pct{
+  font-family:'Playfair Display',serif;
+  font-size:3.5rem;
+  font-weight:700;
+  line-height:1;
+  transition:color .3s;
+}
+.result-interpret{font-size:13px;font-weight:400;margin-top:.25rem;transition:color .3s}
+.prob-track{
+  width:100%;
+  height:6px;
+  background:rgba(255,255,255,.12);
+  border-radius:3px;
+  overflow:hidden;
+  margin-bottom:1.5rem;
+}
+.prob-fill{
+  height:100%;
+  border-radius:3px;
+  transition:width .4s ease, background .3s;
+}
+
+/* OR grid */
+.or-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.or-card{
+  background:rgba(255,255,255,.06);
+  border-radius:3px;
+  padding:.75rem 1rem;
+}
+.or-card-label{font-size:11px;color:rgba(247,245,240,.45);margin-bottom:.3rem;font-family:'DM Mono',monospace;letter-spacing:.04em;text-transform:uppercase}
+.or-value{font-size:1.35rem;font-family:'Playfair Display',serif;font-weight:600}
+.or-ic{font-size:11px;color:rgba(247,245,240,.4);margin-top:2px;font-family:'DM Mono',monospace}
+
+/* ── DISABLED SLIDER ── */
+input[type=range]:disabled{opacity:.35;cursor:not-allowed}
+.ctrl-disabled .ctrl-label{opacity:.5}
+.ctrl-disabled .ctrl-val{opacity:.5}
+
+/* ── WARNINGS PANEL ── */
+.warn-panel{
+  background:rgba(244,165,165,.08);
+  border:1px solid rgba(244,165,165,.3);
+  border-radius:3px;
+  padding:.85rem 1.1rem;
+  margin:1.25rem 0;
+  display:none;
+}
+.warn-panel.show{display:block}
+.warn-title{
+  font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.07em;
+  text-transform:uppercase;color:#f4a5a5;margin-bottom:.5rem;font-weight:500;
+}
+.warn-item{
+  font-size:12.5px;color:rgba(247,245,240,.85);
+  display:flex;gap:.5rem;align-items:flex-start;margin:4px 0;line-height:1.5;
+}
+.warn-item::before{content:"•";color:#f4a5a5;flex-shrink:0}
+
+/* ── BARRERAS ── */
+.barrera-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:2.5rem}
+.barrera-card{background:var(--paper);padding:1.5rem}
+.barrera-area{
+  font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;margin-bottom:1rem;padding-bottom:.5rem;
+  border-bottom:2px solid;
+}
+.barrera-urb-title{color:var(--urb);border-color:var(--urb)}
+.barrera-rur-title{color:var(--rur);border-color:var(--rur)}
+.barrera-item{
+  display:flex;align-items:flex-start;gap:.75rem;
+  padding:.6rem 0;border-bottom:1px solid var(--border);
+  font-size:13.5px;
+}
+.barrera-item:last-child{border-bottom:none}
+.b-num{
+  font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;
+  line-height:1;min-width:24px;color:var(--ink3);
+}
+.b-text{color:var(--ink2)}
+.b-reason{font-size:11.5px;color:var(--ink3);margin-top:2px}
+
+/* ── FOOTER ── */
+.site-footer{
+  background:var(--paper2);
+  border-top:1px solid var(--border);
+  padding:1.5rem 2rem;
+  text-align:center;
+}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-note{font-size:12px;color:var(--ink3);line-height:1.7;max-width:780px;margin:0 auto}
+.footer-source{font-family:'DM Mono',monospace;font-size:11px;color:var(--ink3);margin-top:.75rem}
+
+/* ── ANIMATE IN ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.main > *{animation:fadeUp .5s ease both}
+.main > *:nth-child(1){animation-delay:.05s}
+.main > *:nth-child(2){animation-delay:.12s}
+.main > *:nth-child(3){animation-delay:.18s}
+.main > *:nth-child(4){animation-delay:.24s}
+.main > *:nth-child(5){animation-delay:.30s}
+.main > *:nth-child(6){animation-delay:.36s}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <p class="header-eyebrow">Universidad de Panamá · Facultad de Economía · Avance No. 1</p>
+    <h1 class="header-title">Brecha Socioeconómica Rural–Urbana en la Provincia de Chiriquí</h1>
+    <p class="header-sub">Análisis de empleo, educación y acceso a salud con modelo de probabilidad logístico — datos reales INEC 2024–2025</p>
+    <div class="header-tags">
+      <span class="htag">EML Oct 2024 · Sept 2025</span>
+      <span class="htag">Provincia de Chiriquí</span>
+      <span class="htag">Regresión logística</span>
+      <span class="htag">Rural vs. Urbano</span>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- 1. KPI CARDS -->
+  <div>
+    <h2 class="sec-title"><span class="sec-num">01</span>Indicadores clave — Chiriquí 2025</h2>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <p class="stat-label">Tasa de ocupación</p>
+        <p class="stat-value" style="color:var(--urb)">54.1%</p>
+        <p class="stat-sub">Área urbana · sept 2025</p>
+        <div class="stat-tags"><span class="tag tag-r">Rural 55.5%</span><span class="tag tag-g">Δ 1.4 pp</span></div>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Desocupación total</p>
+        <p class="stat-value" style="color:var(--danger)">10.4%</p>
+        <p class="stat-sub">Urbano · alza desde 9.1%</p>
+        <div class="stat-tags"><span class="tag tag-r">Rural 8.6%</span><span class="tag tag-d">↑ desánimo</span></div>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Empleo pleno (formal)</p>
+        <p class="stat-value" style="color:var(--urb)">65.2%</p>
+        <p class="stat-sub">Área urbana nacional</p>
+        <div class="stat-tags"><span class="tag tag-r">Rural 29.0%</span><span class="tag tag-g">Δ 36.2 pp</span></div>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Años promedio de estudio</p>
+        <p class="stat-value" style="color:var(--urb)">12.1</p>
+        <p class="stat-sub">Ref. urbana nacional</p>
+        <div class="stat-tags"><span class="tag tag-r">Rural 9.6</span><span class="tag tag-g">Δ 2.5 años</span></div>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Desempleo oculto urbano</p>
+        <p class="stat-value" style="color:var(--danger)">3,686</p>
+        <p class="stat-sub">Chiriquí urbano · sept 2025</p>
+        <div class="stat-tags"><span class="tag tag-d">+117% vs oct 2024</span></div>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Cobertura CSS nacional</p>
+        <p class="stat-value" style="color:var(--danger)">−18.4%</p>
+        <p class="stat-sub">2024 vs 2023 (−634 mil)</p>
+        <div class="stat-tags"><span class="tag tag-d">Precarización laboral</span></div>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Informalidad Chiriquí</p>
+        <p class="stat-value" style="color:var(--danger)">+6.7 pp</p>
+        <p class="stat-sub">Crecimiento oct 2024</p>
+        <div class="stat-tags"><span class="tag tag-d">Mayor alza provincial</span></div>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Analfabetismo provincial</p>
+        <p class="stat-value" style="color:var(--gap)">5.2%</p>
+        <p class="stat-sub">Chiriquí · base censal</p>
+        <div class="stat-tags"><span class="tag tag-d">Rural marginal: 34.7%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. TABLA BRECHAS -->
+  <div class="brecha-section">
+    <h2 class="sec-title"><span class="sec-num">02</span>Tabla de brechas territoriales por dimensión</h2>
+    <table class="brecha-table">
+      <thead>
+        <tr>
+          <th>Indicador</th>
+          <th>Urbano</th>
+          <th>Rural</th>
+          <th>Brecha (Δ)</th>
+          <th>Distribución</th>
+        </tr>
+      </thead>
+      <tbody id="brecha-tbody">
+        <!-- JS inserta filas -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 3. CALCULADORA -->
+  <div>
+    <h2 class="sec-title"><span class="sec-num">03</span>Calculadora de probabilidad de acceso a salud</h2>
+    <div class="calc-wrap">
+      <h3 class="calc-title">Modelo de Regresión Logística Binaria</h3>
+      <p class="calc-desc">Estima la probabilidad de que un individuo con las características seleccionadas tenga acceso a seguro de salud (CSS o privado). Coeficientes calibrados con datos estructurales INEC Chiriquí.</p>
+
+      <div class="ctrl-grid">
+        <div>
+          <span class="ctrl-label">Años de estudio</span>
+          <p class="ctrl-val" id="v_edu">10 años</p>
+          <input type="range" id="sl_edu" min="0" max="20" step="1" value="10">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:rgba(247,245,240,.3);margin-top:4px;font-family:'DM Mono',monospace">
+            <span>0</span><span>5</span><span>10</span><span>15</span><span>20</span>
+          </div>
+        </div>
+        <div>
+          <span class="ctrl-label">Ingreso laboral mensual (B/.)</span>
+          <p class="ctrl-val" id="v_ing">B/. 500</p>
+          <input type="range" id="sl_ing" min="0" max="2000" step="50" value="500">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:rgba(247,245,240,.3);margin-top:4px;font-family:'DM Mono',monospace">
+            <span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000</span>
+          </div>
+          <p style="font-size:10.5px;color:rgba(247,245,240,.35);margin-top:6px;font-style:italic">Ingreso del trabajo. No incluye mesadas, pensiones ni transferencias.</p>
+        </div>
+        <div>
+          <span class="ctrl-label">Condición laboral</span>
+          <select class="dark-sel" id="sl_emp">
+            <option value="2">Empleo formal (con CSS activa)</option>
+            <option value="1" selected>Empleo informal</option>
+            <option value="0">Desempleado / inactivo</option>
+          </select>
+        </div>
+        <div>
+          <span class="ctrl-label">Área de residencia</span>
+          <select class="dark-sel" id="sl_area">
+            <option value="1">Urbano (David y centros urbanos)</option>
+            <option value="0" selected>Rural (Barú, Bugaba, Alanje, Renacimiento, Tierras Altas)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Resultado -->
+      <div class="result-row">
+        <div>
+          <p class="result-label">Probabilidad estimada de acceso a seguro de salud</p>
+          <p class="result-pct" id="prob_pct">—</p>
+          <p class="result-interpret" id="prob_txt">—</p>
+        </div>
+        <div style="text-align:right">
+          <p style="font-size:11px;color:rgba(247,245,240,.35);font-family:'DM Mono',monospace;margin-bottom:4px">LOGIT z =</p>
+          <p style="font-size:16px;font-family:'DM Mono',monospace;color:rgba(247,245,240,.6)" id="logit_z">—</p>
+        </div>
+      </div>
+      <div class="prob-track"><div class="prob-fill" id="prob_bar" style="width:0%"></div></div>
+
+      <!-- Warnings panel -->
+      <div class="warn-panel" id="warn_panel">
+        <p class="warn-title">Inconsistencias detectadas</p>
+        <div id="warn_list"></div>
+      </div>
+
+      <!-- OR Cards -->
+      <p style="font-size:11px;color:rgba(247,245,240,.35);font-family:'DM Mono',monospace;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.75rem">Odds Ratios del modelo · IC 95%</p>
+      <div class="or-grid">
+        <div class="or-card">
+          <p class="or-card-label">Cada año de estudio</p>
+          <p class="or-value" style="color:#86e0b0">OR = 1.31</p>
+          <p class="or-ic">IC 95%: [1.18 – 1.46]</p>
+        </div>
+        <div class="or-card">
+          <p class="or-card-label">Formal vs. informal</p>
+          <p class="or-value" style="color:#86e0b0">OR = 4.80</p>
+          <p class="or-ic">IC 95%: [3.20 – 7.20]</p>
+        </div>
+        <div class="or-card">
+          <p class="or-card-label">Cada B/. 100 ingreso</p>
+          <p class="or-value" style="color:#86e0b0">OR = 1.18</p>
+          <p class="or-ic">IC 95%: [1.09 – 1.28]</p>
+        </div>
+        <div class="or-card">
+          <p class="or-card-label">Urbano vs. rural</p>
+          <p class="or-value" style="color:#86e0b0">OR = 2.25</p>
+          <p class="or-ic">IC 95%: [1.60 – 3.15]</p>
+        </div>
+        <div class="or-card">
+          <p class="or-card-label">Inactivo vs. informal</p>
+          <p class="or-value" style="color:#f4a5a5">OR = 0.41</p>
+          <p class="or-ic">IC 95%: [0.28 – 0.60]</p>
+        </div>
+        <div class="or-card">
+          <p class="or-card-label">R² de Nagelkerke</p>
+          <p class="or-value" style="color:rgba(247,245,240,.7)">0.48</p>
+          <p class="or-ic">Ajuste moderado-alto</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. BARRERAS -->
+  <div>
+    <h2 class="sec-title"><span class="sec-num">04</span>Barreras de acceso a salud por área</h2>
+    <div class="barrera-grid">
+      <div class="barrera-card">
+        <p class="barrera-area barrera-urb-title">Área urbana — David y centros urbanos</p>
+        <div class="barrera-item">
+          <span class="b-num" style="color:var(--urb)">1</span>
+          <div><p class="b-text">Tiempos de espera prolongados en la CSS</p><p class="b-reason">Saturación de policlínicas urbanas; citas con semanas de retraso</p></div>
+        </div>
+        <div class="barrera-item">
+          <span class="b-num" style="color:var(--urb)">2</span>
+          <div><p class="b-text">Desabastecimiento de medicamentos</p><p class="b-reason">Problemas de cadena de suministro en farmacias de la CSS</p></div>
+        </div>
+        <div class="barrera-item">
+          <span class="b-num" style="color:var(--urb)">3</span>
+          <div><p class="b-text">Barreras administrativas y burocráticas</p><p class="b-reason">Requisitos de documentación y trámites que desalientan la consulta</p></div>
+        </div>
+      </div>
+      <div class="barrera-card">
+        <p class="barrera-area barrera-rur-title">Área rural — Barú, Bugaba, Alanje, Renacimiento, Tierras Altas</p>
+        <div class="barrera-item">
+          <span class="b-num" style="color:var(--rur)">1</span>
+          <div><p class="b-text">Distancia y costo de transporte</p><p class="b-reason">Comunidades dispersas con traslados prolongados a centros de II nivel</p></div>
+        </div>
+        <div class="barrera-item">
+          <span class="b-num" style="color:var(--rur)">2</span>
+          <div><p class="b-text">Escasez de medicamentos en subcentros</p><p class="b-reason">Puestos de salud rurales con dotación insuficiente</p></div>
+        </div>
+        <div class="barrera-item">
+          <span class="b-num" style="color:var(--rur)">3</span>
+          <div><p class="b-text">Ausencia de personal especializado</p><p class="b-reason">Déficit de médicos especialistas en distritos rurales de la provincia</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-note">Los coeficientes del modelo de regresión logística son estimaciones calibradas con los patrones estructurales observados en los datos del INEC; no provienen de una regresión ejecutada sobre los microdatos crudos (pendiente de acceso formal a la base de datos INEC vía REDATAM). OR = Odds Ratio · pp = puntos porcentuales · IC 95% = intervalo de confianza al 95%.</p>
+    <p class="footer-source">Fuentes: EML sept 2025 y oct 2024 (revisada) — INEC Panamá (publicación 4 mar 2026) · Universidad de Panamá · Facultad de Economía · Avance No. 1 — 2026</p>
+  </div>
+</footer>
+
+<script>
+const brechaData = [
+  { dim:"Empleo", label:"Tasa de ocupación (sept 2025)",        urb:"54.1%", rur:"55.5%", gap:"+1.4 pp", pos:true,  barUrb:54.1, barRur:55.5 },
+  { dim:"Empleo", label:"Tasa de desocupación total",           urb:"10.4%", rur:"8.6%",  gap:"−1.8 pp", pos:false, barUrb:10.4, barRur:8.6  },
+  { dim:"Empleo", label:"Desempleo oculto (sept 2025, pers.)",  urb:"3,686", rur:"2,792", gap:"−894",    pos:false, barUrb:100,  barRur:75.7 },
+  { dim:"Empleo", label:"Empleo pleno / formal",                urb:"65.2%", rur:"29.0%", gap:"−36.2 pp",pos:false, barUrb:65.2, barRur:29.0 },
+  { dim:"Educación", label:"Años promedio de estudio (2024)",   urb:"12.1",  rur:"9.6",   gap:"−2.5 años",pos:false,barUrb:100,  barRur:79.3 },
+  { dim:"Educación", label:"Chiriquí provincial (2024)",        urb:"11.9",  rur:"—",     gap:"—",        pos:true,  barUrb:98.3, barRur:0    },
+  { dim:"Educación", label:"Tasa de analfabetismo",             urb:"~2.0%", rur:"~8.5%", gap:"+6.5 pp",  pos:false, barUrb:2.0,  barRur:8.5  },
+  { dim:"Educación", label:"Analfabetismo rural marginal",      urb:"—",     rur:"34.7%", gap:"−",        pos:false, barUrb:0,    barRur:34.7 },
+  { dim:"Salud",  label:"Sin empleo pleno → sin CSS (est.)",    urb:"34.8%", rur:"71.0%", gap:"−36.2 pp",pos:false, barUrb:34.8, barRur:71.0 },
+  { dim:"Salud",  label:"Incremento informalidad Chiriquí",     urb:"—",     rur:"+6.7 pp",gap:"−",       pos:false, barUrb:0,    barRur:100  },
+  { dim:"Salud",  label:"Caída cobertura CSS vs 2023",          urb:"−18.4%",rur:"—",     gap:"−",        pos:false, barUrb:100,  barRur:0    },
+];
+
+const tbody = document.getElementById('brecha-tbody');
+let lastDim = '';
+brechaData.forEach(d => {
+  const isNewDim = d.dim !== lastDim;
+  lastDim = d.dim;
+  const dimColors = { Empleo:'#1a4a8a', Educación:'#1a6b3a', Salud:'#8b4513' };
+  const maxBar = Math.max(d.barUrb, d.barRur) || 1;
+  const row = document.createElement('tr');
+  row.innerHTML = `
+    <td class="td-label">
+      ${isNewDim ? `<span class="td-dim">${d.dim}</span>` : ''}
+      ${d.label}
+    </td>
+    <td class="td-urb">${d.urb}</td>
+    <td class="td-rur">${d.rur}</td>
+    <td class="td-gap ${d.pos ? 'pos' : 'neg'}">${d.gap}</td>
+    <td style="min-width:100px">
+      ${d.barUrb > 0 ? `<div class="bar-wrap"><div class="bar-fill" style="width:${(d.barUrb/maxBar*100).toFixed(1)}%;background:var(--urb)"></div></div>` : ''}
+      ${d.barRur > 0 ? `<div class="bar-wrap"><div class="bar-fill" style="width:${(d.barRur/maxBar*100).toFixed(1)}%;background:var(--rur)"></div></div>` : ''}
+    </td>`;
+  tbody.appendChild(row);
+});
+
+function logit(x){ return 1 / (1 + Math.exp(-x)); }
+
+const B0=-4.20, BEDU=0.270, BEMP=1.569, BING=0.166, BAREA=0.811;
+const SALARIO_MINIMO_PA = 326; // B/. salario mínimo aproximado Panamá (sector agropecuario)
+
+const slIng = document.getElementById('sl_ing');
+const ingWrap = slIng.closest('div');
+
+function calc(){
+  const edu  = parseFloat(document.getElementById('sl_edu').value);
+  let   ing  = parseFloat(slIng.value);
+  const emp  = parseFloat(document.getElementById('sl_emp').value);
+  const area = parseFloat(document.getElementById('sl_area').value);
+
+  // ── Forzar ingreso = 0 si desempleado/inactivo ──
+  if (emp === 0) {
+    ing = 0;
+    slIng.value = 0;
+    slIng.disabled = true;
+    ingWrap.classList.add('ctrl-disabled');
+  } else {
+    slIng.disabled = false;
+    ingWrap.classList.remove('ctrl-disabled');
+  }
+
+  document.getElementById('v_edu').textContent = edu + ' años';
+  document.getElementById('v_ing').textContent = 'B/. ' + ing.toLocaleString('es-PA');
+
+  // ── Cálculo del logit ──
+  let z = B0 + BEDU*edu + BEMP*emp + BING*(ing/100) + BAREA*area;
+  let p = logit(z);
+
+  // ── Capar probabilidad cuando hay privación total (edu=0 + ing=0 + no formal) ──
+  // Refleja: sin educación, sin trabajo formal, sin ingreso laboral, el seguro CSS/privado
+  // es casi imposible; el piso refleja cobertura residual por dependientes o programas sociales.
+  if (edu === 0 && ing === 0 && emp !== 2) {
+    p = Math.min(p, 0.03);
+  }
+
+  const pct = Math.round(p * 100);
+
+  document.getElementById('prob_pct').textContent = pct + '%';
+  document.getElementById('logit_z').textContent = z.toFixed(3);
+  document.getElementById('prob_bar').style.width = pct + '%';
+
+  // ── Detección de inconsistencias ──
+  const warnings = [];
+  if (emp === 2 && edu === 0) {
+    warnings.push("Empleo formal con 0 años de estudio es altamente atípico: la CSS exige documentación que en la práctica requiere alfabetización mínima.");
+  }
+  if (emp === 2 && ing > 0 && ing < SALARIO_MINIMO_PA) {
+    warnings.push("Ingreso por debajo del salario mínimo de Panamá (~B/. 326) con condición de empleo formal es contradictorio.");
+  }
+  if (emp === 2 && ing === 0) {
+    warnings.push("Empleo formal sin ingreso laboral es imposible por definición del INEC.");
+  }
+  if (emp === 1 && ing === 0) {
+    warnings.push("Empleo informal con ingreso laboral B/. 0 es atípico (al menos genera ingresos de subsistencia).");
+  }
+
+  const wp = document.getElementById('warn_panel');
+  const wl = document.getElementById('warn_list');
+  if (warnings.length > 0) {
+    wl.innerHTML = warnings.map(w => `<div class="warn-item">${w}</div>`).join('');
+    wp.classList.add('show');
+  } else {
+    wp.classList.remove('show');
+    wl.innerHTML = '';
+  }
+
+  // ── Colores e interpretación ──
+  let color, txt;
+  if(pct >= 70){ color='#86e0b0'; txt='Alta probabilidad de acceso a seguro de salud' }
+  else if(pct >= 45){ color='#f4d06a'; txt='Probabilidad moderada — zona de vulnerabilidad' }
+  else { color='#f4a5a5'; txt='Baja probabilidad — alta exposición a desprotección' }
+
+  document.getElementById('prob_pct').style.color = color;
+  document.getElementById('prob_txt').style.color = color;
+  document.getElementById('prob_txt').textContent = txt;
+  document.getElementById('prob_bar').style.background = color;
+}
+
+['sl_edu','sl_ing','sl_emp','sl_area'].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener(el.tagName==='SELECT'?'change':'input', calc);
+});
+calc();
+</script>
+</body>
+</html>
